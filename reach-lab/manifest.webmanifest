@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Reach Lab – Doseg zavornih ročic",
+  "short_name": "Reach Lab",
+  "description": "Primerjaj zasuk krmila, pomik ročic in doseg zavor v različnih prijemih.",
+  "lang": "sl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f6",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Primerjaj zasuk krmila, pomik ročic in doseg zavor v različnih prijemih.">
+<meta name="application-name" content="Reach Lab">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reach Lab">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<title>Reach Lab · Doseg zavornih ročic</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><img src="mark.svg" width="38" height="38" alt="">Reach Lab</div>
+ <div class="bike"><i data-i="bike"></i>Trek Checkpoint ALR 4 Gen 3<span class="sep">/</span><span class="component">Shimano CUES U6030</span></div>
+ <div class="tools"><button id="info" class="quiet" title="Kako deluje" aria-label="Kako deluje"><i data-i="help"></i><span>Kako deluje</span></button>
+ <button id="openPhoto" class="btn"><i data-i="camera"></i><span>Izmeri na fotografiji</span></button></div>
+</div></header>
+<main class="wrap">
+ <div class="titlebar">
+  <h1>Doseg zavornih ročic</h1>
+  <div class="topActions"><button id="compare" aria-pressed="false" class="btn"><i data-i="layers"></i>Primerjaj z A</button><button id="saveA" class="primary"><i data-i="flag"></i>Shrani kot A</button></div>
+ </div>
+ <div class="studio">
+ <section class="surface viewer" aria-label="Interaktivni model">
+  <div class="toolbar">
+   <div id="tabs" role="group" aria-label="Prijem">
+    <button data-grip="hood" aria-pressed="true">Hoods</button>
+    <button data-grip="drop" aria-pressed="false">Drops</button>
+    <button data-grip="ramp" aria-pressed="false">Prehod</button>
+    <button data-grip="top" aria-pressed="false">Tops</button>
+   </div>
+   <div class="viewtools">
+    <button id="ruler" class="tool" aria-pressed="false" title="Izmeri med poljubnima točkama" aria-label="Prosto merjenje"><i data-i="ruler"></i><span>Ravnilo</span></button>
+    <div class="divider"></div>
+    <button id="expand" class="tool" title="Povečaj pogled" aria-label="Povečaj pogled" aria-pressed="false"><i data-i="expand"></i></button>
+   </div>
+  </div>
+  <div id="stage">
+    <canvas id="model" aria-label="Pogled z desne. Obarvani točki na dlani in zavori lahko premikaš tudi z drsniki v nastavitvah."></canvas>
+    <div id="stageLabel">Stranski pogled</div>
+    <div class="zoom"><button title="Povečaj" aria-label="Povečaj" id="plus"><i data-i="plus"></i></button><button id="fit" title="Prilagodi pogledu" aria-label="Prilagodi pogledu"><i data-i="fit"></i></button><button id="minus" title="Pomanjšaj" aria-label="Pomanjšaj" ><i data-i="minus"></i></button></div>
+    <div id="rulerInfo" hidden></div>
+    <div id="ghostKey" hidden><span></span>A <b id="ghostTitle"></b></div>
+  </div>
+  <div class="guide"><span id="gripHelp"></span><span class="scale" id="scaleLabel"></span></div>
+  <div id="stats" class="stats" aria-live="polite"></div>
+  <div id="components"></div>
+ </section>
+ <aside class="surface controls">
+   <div class="row"><h2>Nastavitve</h2><button class="quiet muted" id="reset"><i data-i="reset"></i>Ponastavi</button></div>
+   <div class="barmodel">
+     <label for="profile">Krmilo</label>
+     <select id="profile">
+      <option value="pro">PRO Discover Ergo · 42 cm</option>
+      <option value="iso">Bontrager GR Elite IsoZone · 42 cm</option>
+      <option value="gr">Bontrager GR Elite · 42 cm</option>
+      <option value="custom">Moje mere</option>
+     </select>
+     <div id="specs"></div>
+     <div id="custom" hidden></div>
+   </div>
+   <div class="sliders" id="primarySliders"></div>
+   <button id="keep" class="lockrow" role="switch" aria-checked="false"><i data-i="unlock"></i><span>Zakleni naklon gume</span><strong id="lockedAngle"></strong><span class="toggle"></span></button>
+   <details id="contactPanel"><summary><i data-i="hand"></i>Dlan in prsti<i data-i="chev"></i></summary>
+    <div class="detailsBody"><div id="gripText" class="small"></div><div class="sliders" id="gripSliders"></div>
+    <div id="correction" hidden></div>
+    <button class="linkbtn" id="resetPoints">Povrni točki prijema</button></div>
+   </details>
+   <details id="zeroPanel"><summary><i data-i="adjust"></i>Umeri začetni položaj<i data-i="chev"></i></summary>
+    <div class="detailsBody">
+    <p>Na ravni podlagi izmeri naklona glede na vodoravnico. Pozitivni kot pomeni dvig proti sprednjemu kolesu.</p>
+    <div class="angleInputs"><label>Spodnji ravni del (°)<input id="startRoll" type="number" step="0.1" min="-18" max="24" inputmode="decimal"></label>
+    <label>Guma ročice (°)<input id="startAngle" type="number" step="0.1" min="-25" max="45" inputmode="decimal"></label></div>
+    <button class="btn full" id="setPose">Nastavi kot izhodišče</button>
+    <p class="small">Pomik se postavi na 0 mm. Lega objemke je ocenjena po obliki loka. Najprej vnesi kota, saj s tem izbrišeš morebitne meritve s fotografije. Izhodišče A shraniš posebej.</p>
+    </div>
+   </details>
+ </aside>
+ </div>
+ <section class="surface insight" id="insight"><i data-i="light"></i><div id="hint"></div><button id="checkGrip" class="quiet"></button></section>
+ <section hidden id="comparison" class="surface block"></section>
+ <section class="surface block" id="explore">
+  <div class="row"><div><h2>Poišči udoben položaj</h2>
+  <p>Izberi, kateri kot ti ustreza. Primerjaj pomike ročic po loku pri enakem izbranem kotu.</p></div>
+  <div class="selection"><label for="constraint">Ohrani</label><select id="constraint"><option value="hood">Naklon gume</option><option value="bar">Zasuk krmila</option><option value="ramp">Naklon prehoda</option></select></div></div>
+  <div id="choices"></div>
+  <p id="tradeoff"></p>
+ </section>
+ <footer><span><i data-i="info"></i>2D-model za primerjavo. Pred vožnjo preveri obe zavori na mirujočem kolesu.</span><button class="quiet" id="sources">Mere in viri</button></footer>
+</main>
+<dialog id="help"><div class="dialogHead"><h2 id="helpTitle">Kako deluje</h2><button class="tool close" aria-label="Zapri"><i data-i="x"></i></button></div>
+ <div class="dialogBody" id="helpBody">
+ <section id="walk">
+ <h3>Najprej izberi, kje leži dlan</h3>
+ <dl><dt>Hoods</dt><dd>Na gumi prestavno-zavorne ročice.</dd><dt>Drops</dt><dd>V spodnjem loku krmila.</dd><dt>Prehod</dt><dd>Na zgornjem zavoju, tik pred gumo.</dd><dt>Tops</dt><dd>Na ravnem delu ob opori krmila. Za zaviranje roko prestavi na ročico.</dd></dl>
+ <h3>Primerjaj dva položaja</h3>
+ <ol><li>Pod <b>Umeri začetni položaj</b> vnesi dejanska naklona. Zasuk 0° pomeni vodoraven zadnji del spodnjega loka. Izhodiščna kota 4° in 11° sta primer.</li>
+ <li>Nastavi dlan in prst z vlečenjem barvnih točk. Izberi <b>Shrani kot A</b>, nato spreminjaj nastavitve in primerjaj z obrisom A.</li>
+ <li>Če ti je udoben naklon gume, ga zakleni. S premikanjem ročice po loku se bo krmilo sočasno zavrtelo. Če ti je všeč vrh krmila, v tabeli ohrani <b>Zasuk krmila</b>.</li>
+ <li>V primerjalni tabeli poglej, ali se je skrajšala razdalja do zavore ali se je le premaknila cela dlan. Za poljubni točki uporabi <b>Ravnilo</b>.</li></ol>
+ <h3>Uporaba na iPhonu</h3>
+ <p>V Safariju odpri meni <b>Deli</b> in izberi <b>Dodaj na začetni zaslon</b>. Če se prikaže možnost <b>Odpri kot spletno aplikacijo</b>, jo vklopi. Reach Lab prvič zaženi z ikone, ko imaš internetno povezavo.</p>
+ <p id="offlineStatus" role="status">Preverjam delovanje brez povezave …</p>
+ <p>Nastavitve in primerjava A ostanejo v tem brskalniku, če dovoljuje lokalno shranjevanje. Fotografija ostane v pomnilniku do zamenjave, ponovnega nalaganja ali zaprtja strani. Povečano risbo premikaš z vlečenjem ozadja.</p>
+ </section>
+ <section id="method">
+ <h3>Kaj prikazujejo številke</h3>
+ <p><b>Doseg dlani</b> je vodoravna razdalja od osi vpetja krmila do označene točke. Višina je pozitivna navzgor. <b>Dlan–zavora</b> je ravna razdalja v stranskem pogledu do izbrane točke na sprednjem robu zavorne ročice. Pri Tops gre samo za projekcijo, saj je dlan bolj na sredini krmila. <b>Naklon gume</b> meri ravni del, na katerem počiva dlan. <b>Naklon prehoda</b> je kot premice od točke Tops do označene točke Hoods. Pove, ali se opora od vrha krmila do dlani dviga ali spušča. V tabeli lahko ohraniš tudi ta kot.</p>
+ <p>Model predpostavlja, da je vijak za doseg na CUES U6030 že nastavljen in se ne premika. Premikanje oranžne točke spreminja mesto dotika prsta. Oblika in mere ohišja ter položaj zavorne ročice v mirovanju so ocenjeni. Točna tovarniška geometrija v skrajnem položaju ni znana.</p>
+ <p>Profil je sestavljen iz eliptičnega in Bézierjevega loka. Objemka sledi tangenti, pomik je dolžina po osi cevi. Spust merimo od osi zgornjega dela do osi spodnjega. Zasuk vrti celotno krmilo okrog vpetja. Razpon drsnikov je računski. Pri montaži veljajo oznake in meje proizvajalca.</p>
+ <p>Model ne zajame zasuka navznoter, bočnega odmika, gibanja zapestja, dosega v rokavicah ali hoda zavore. Desetinke kažejo spremembe v modelu. Dejanske razdalje preveri na kolesu.</p>
+ <p>Fotomeritev popravi vektor od dlani do zavore za izbrani prijem. Odmik se vrti z ohišjem ročice. To je lokalni približek v bližini izmerjene postavitve. Spreminjanje točk ali krmila odstrani povezano umeritev.</p>
+ </section>
+ <section id="refs">
+ <h3>Krmila in tehnični podatki</h3>
+ <p><a href="https://pro-bikegear.com/products/pro-discover-ergo-handlebar" target="_blank" rel="noopener">PRO Discover Ergo AL</a> · 42 cm · PRHA0641. Doseg 67 mm, spust 90 mm, dvig 10 mm, razprtost 16°. <a href="https://pro-bikegear.com/cdn/shop/files/PRO_A4_Techsheet_DISCOVER_ALLOY_ERGO_HANDLEBAR_PRHA0640_PRHA0641_PRHA0642_PRHA0643.pdf?v=987211533479214360" target="_blank" rel="noopener">Tehnični list PRO</a></p>
+ <p><a href="https://www.trekbikes.com/us/en_US/bikes/bikepacking-touring-bikes/checkpoint/checkpoint-alr/f/F224-2/checkpoint-alr-4-gen-3/49973/5332849/" target="_blank" rel="noopener">Trek Checkpoint ALR 4 Gen 3</a> navaja Bontrager Elite Gravel. Pri ML je širina 42 cm. Preveri oznako na krmilu. Za primerjavo sta na voljo dva različna profila. Nobeden ni potrjen kot tvoj serijski kos.</p>
+ <p><a href="https://www.trekbikes.com/gb/en_GB/equipment/cycling-components/bike-handlebars/road-bike-handlebars/bontrager-gr-elite-isozone-gravel-handlebar/p/5317070/" target="_blank" rel="noopener">GR Elite IsoZone</a> · 68 / 119 mm · 15°. <a href="https://www.trekbikes.com/us/en_US/equipment/cycling-components/bike-handlebars/road-bike-handlebars/bontrager-gr-elite-road-handlebar/p/34938/" target="_blank" rel="noopener">GR Elite</a> · 75 / 128 mm · 13°. Pri obeh je predpostavljen dvig 0 mm. Če imaš druge mere, izberi Moje mere.</p>
+ <p><a href="https://bike.shimano.com/products/components/pdp.P-ST-U6030-R.html" target="_blank" rel="noopener">Shimano CUES ST-U6030</a> · <a href="https://si.shimano.com/en/pdfs/dm/LADBR02/DM-LADBR02-02-ENG.pdf#page=37" target="_blank" rel="noopener">Nastavitev dosega</a> · <a href="https://media.trekbikes.com/image/upload/v1772741823/TrekBicycleOwnersManual_EN_Rev6_Mar2026.pdf#page=26" target="_blank" rel="noopener">Preverjanje zavor Trek</a></p>
+ <p><b>Pred vožnjo</b> na mestu preveri, da pri polnem zaviranju ročici ne zadeneta krmila. Če zavore ne dosežeš zanesljivo ali ročica zadene krmilo, naj nastavitev pred vožnjo preveri serviser.</p>
+ </section>
+ </div>
+</dialog>
+<dialog id="photobox">
+ <div class="dialogHead"><h2>Izmeri na fotografiji</h2><button class="tool close" aria-label="Zapri"><i data-i="x"></i></button></div>
+ <div class="dialogBody">
+ <p id="photoIntro">Fotografiraj kolo naravnost s strani, s sprednjim kolesom na desni. Ob ročico postavi ravnilo v isti ravnini. Fotoaparat drži vodoravno in čim dlje od kolesa.</p>
+ <div class="photoTools"><label class="btn" for="upload"><i data-i="camera"></i>Izberi sliko</label><input id="upload" type="file" accept="image/*" class="visuallyHidden">
+ <label for="known">Znana dolžina (mm)</label><input type="number" value="100" step="0.1" id="known" min="1" max="2000" inputmode="decimal"></div>
+ <div id="photoStep" role="status">Fotografija se obdeluje samo v brskalniku.</div>
+ <canvas id="photo" hidden></canvas>
+ <div id="photoAfter" hidden>
+ <div id="photoResult"></div>
+ <div class="photoTools">
+ <button class="btn" id="newScale">Novo merilo</button><button class="btn" id="newMeasure">Nova meritev</button>
+ <button class="primary" id="applyMeasure">Uporabi meritev</button></div>
+ <p class="small">Označene točke lahko povlečeš. Pred umerjanjem uskladi kota gume in krmila v modelu s fotografijo. Meri od iste točke dlani do stika prsta z zavoro.</p>
+ </div>
+ </div>
+</dialog>
+<dialog id="confirm"><div class="dialogHead"><h2>Ponastavitev</h2><button class="tool close" aria-label="Zapri"><i data-i="x"></i></button></div><div class="dialogBody"><p>Vrneš se lahko na položaj A ali na začetni primer s krmilom PRO. Shranjeni položaj A ostane na voljo.</p><div class="photoTools"><button class="btn" id="defaults">Začetni primer</button><button class="primary" id="loadA">Povrni A</button></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+<script defer src="./offline.js"></script>
+</body></html>
